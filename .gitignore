@@ -1,0 +1,13 @@
+vendor/
+uploads/*
+!uploads/.gitkeep
+logs/*
+!logs/.gitkeep
+.DS_Store
+.env.local
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.log

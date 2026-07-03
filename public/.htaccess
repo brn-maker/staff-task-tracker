@@ -1,0 +1,29 @@
+# Redirect to login if accessing non-public files
+<Files ~ "^\.|^\.\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Prevent directory browsing
+    Options -Indexes
+    
+    # Redirect non-www to www (optional)
+    # RewriteCond %{HTTP_HOST} !^www\. [NC]
+    # RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# Secure headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Set proper MIME types
+AddType application/json .json
+AddType text/css .css
+AddType application/javascript .js

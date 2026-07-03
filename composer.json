@@ -1,0 +1,14 @@
+{
+    "name": "staff-task-tracker/app",
+    "description": "Staff Task Tracker - A portfolio project built with raw PHP and MySQL",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "tecnickcom/tcpdf": "^6.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "StaffTaskTracker\\": "src/"
+        }
+    }
+}
